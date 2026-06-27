@@ -1,0 +1,38 @@
+[project]
+name = "jobintel"
+version = "0.1.0"
+description = "Job posting & resume intelligence platform — classical ML + RAG/agent layer + FastAPI service"
+requires-python = ">=3.11"
+dependencies = [
+    # Data / ML
+    "pandas",
+    "scikit-learn",
+    "xgboost",
+    "mlflow",
+    "optuna",
+    # RAG / LLM
+    "langchain",
+    "chromadb",
+    "sentence-transformers",
+    "groq",
+    # API
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    # Utility
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
